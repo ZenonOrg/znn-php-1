@@ -6,6 +6,7 @@ use DigitalSloth\ZnnPhp\Providers\Accelerator;
 use DigitalSloth\ZnnPhp\Providers\Ledger;
 use DigitalSloth\ZnnPhp\Providers\Pillar;
 use DigitalSloth\ZnnPhp\Providers\Plasma;
+use DigitalSloth\ZnnPhp\Providers\Ptlc;
 use DigitalSloth\ZnnPhp\Providers\Sentinel;
 use DigitalSloth\ZnnPhp\Providers\Stake;
 use DigitalSloth\ZnnPhp\Providers\Stats;
@@ -72,6 +73,11 @@ class Zenon
     public Ledger $ledger;
 
     /**
+     * @var Ptlc
+     */
+    public Ptlc $ptlc;
+
+    /**
      * @var Stats
      */
     public Stats $stats;
@@ -93,6 +99,7 @@ class Zenon
         $this->accelerator = new Accelerator($client, $throwErrors, $isWsConnection);
         $this->pillar = new Pillar($client, $throwErrors, $isWsConnection);
         $this->plasma = new Plasma($client, $throwErrors, $isWsConnection);
+        $this->ptlc = new Ptlc($client, $throwErrors, $isWsConnection);
         $this->sentinel = new Sentinel($client, $throwErrors, $isWsConnection);
         $this->stake = new Stake($client, $throwErrors, $isWsConnection);
         $this->swap = new Swap($client, $throwErrors, $isWsConnection);
